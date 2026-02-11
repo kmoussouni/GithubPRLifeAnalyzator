@@ -1,0 +1,47 @@
+name: 'PR Life Analyzer'
+description: 'Analyze GitHub PR lifecycle to identify bottlenecks and improve delivery process'
+author: 'Your Organization'
+
+branding:
+  icon: 'git-pull-request'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'GitHub token for API access'
+    required: true
+    default: ${{ github.token }}
+
+  pr-number:
+    description: 'PR number to analyze (defaults to current PR for pull_request events)'
+    required: false
+
+  post-comment:
+    description: 'Post analysis as a PR comment'
+    required: false
+    default: 'true'
+
+  fail-on-low-score:
+    description: 'Fail the action if health score is below this threshold (0-100)'
+    required: false
+    default: '0'
+
+outputs:
+  health-score:
+    description: 'Health score of the PR (0-100)'
+
+  efficiency:
+    description: 'Efficiency percentage (0-100)'
+
+  total-lifetime:
+    description: 'Total PR lifetime in milliseconds'
+
+  main-bottleneck:
+    description: 'Main bottleneck identified'
+
+  report-markdown:
+    description: 'Full analysis report in Markdown format'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.env.local
+*.tsbuildinfo
+.idea/
+
+# Compiled output in source
+packages/core/src/**/*.js
+packages/core/src/**/*.js.map
+packages/core/src/**/*.d.ts
+packages/core/src/**/*.d.ts.map
+packages/core/vitest.config.js
+packages/core/vitest.config.js.map
+packages/core/vitest.config.d.ts
+packages/core/vitest.config.d.ts.map
+
+# Generated PR reports
+pr-*.md
